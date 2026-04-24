@@ -10,7 +10,7 @@ void BuscarNombrePorPalabra (char **arreglo, char *palabra);
 
 int main () {
     char *ArregloDeNombres[N], buff[50], palabra[20];
-    int tamaNombre, id;
+    int tamaNombre, id, opcion;
 
     for (int i = 0; i < N; i++)
     {
@@ -21,19 +21,25 @@ int main () {
         ArregloDeNombres[i] = (char *) malloc (sizeof(char) * tamaNombre + 1);
         strcpy(ArregloDeNombres[i], buff);
     }
-    
+
     MostrarPersonas(ArregloDeNombres);
 
-    printf("Ingrese un ID para buscar:");
-    scanf("%d", &id);
-
-    BuscarNombrePorId(ArregloDeNombres, id);
-
-    printf("Ingrese una palabra para buscar:");
-    gets(palabra);
-
-    BuscarNombrePorPalabra(ArregloDeNombres, palabra);
-
+    printf("Como quiere buscar un nombre?\nIngrese 1(uno) para buscar por ID\nIngrese 2(dos) para buscar por palabra clave\n");
+    scanf("%d", &opcion);
+    if (opcion == 1)
+    {
+        printf("Ingrese un ID para buscar:");
+        scanf("%d", &id);
+        BuscarNombrePorId(ArregloDeNombres, id);
+    } else if (opcion == 2)
+    {
+        printf("Ingrese una palabra para buscar:");
+        gets(palabra);
+        BuscarNombrePorPalabra(ArregloDeNombres, palabra);
+    } else {
+        printf("La opcion ingresada es incorrecta.");
+    }
+    
     return 0;
 }
 
